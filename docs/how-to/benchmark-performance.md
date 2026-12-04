@@ -4,7 +4,7 @@ The [etcd benchmark tool](https://github.com/etcd-io/etcd/tree/main/tools/benchm
 
 This guide shows how to deploy the benchmark charm alongside a running charmed-etcd cluster, kick off a benchmark run, and read back the results.
 
-```{caution}
+```{danger}
 **Never run a benchmark against a production or live etcd cluster with existing data.**
 
 When a benchmark run ends — whether after successful completion or even if the benchmark tool exits with an error — 
