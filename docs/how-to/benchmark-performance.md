@@ -4,6 +4,15 @@ The [etcd benchmark tool](https://github.com/etcd-io/etcd/tree/main/tools/benchm
 
 This guide shows how to deploy the benchmark charm alongside a running charmed-etcd cluster, kick off a benchmark run, and read back the results.
 
+```{caution}
+**Never run a benchmark against a production or live etcd cluster with existing data.**
+
+When a benchmark run ends — whether after successful completion or even if the benchmark tool exits with an error — 
+the benchmark charm automatically runs `etcdctl del "" --from-key` on the related etcd cluster. 
+This deletes **every key in the entire keyspace**, including any pre-existing data, not only the keys written by the benchmark. 
+Only use the benchmark charm against a disposable, dedicated test cluster.
+```
+
 ## Prerequisites
 
 - A Juju controller bootstrapped on a machine cloud (for example, LXD). See the [tutorial](/tutorial/index.md) if you do not yet have one.
